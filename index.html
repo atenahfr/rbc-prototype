@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>e-Transfer Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="phone">
+
+    <div id="screens">
+
+      <section class="screen active" id="home">
+        <h1>Home</h1>
+        <h2>Accounts</h2>
+        <div id="account-list"></div>
+        <button class="menu-btn" data-go="move-money">Move Money</button>
+        <h2>Recent transfers</h2>
+        <div id="recent-list"></div>
+      </section>
+
+      <section class="screen" id="move-money">
+        <h1>Move Money</h1>
+        <button class="menu-btn" data-go="unavailable">Between my accounts</button>
+        <button class="menu-btn" data-go="unavailable">Pay bills</button>
+        <button class="menu-btn" data-go="interac">Interac e-Transfer</button>
+        <button class="menu-btn" data-go="unavailable">International Transfer</button>
+        <button class="menu-btn" data-go="unavailable">Manage payees</button>
+        <button class="menu-btn back" data-back>Back</button>
+      </section>
+
+      <section class="screen" id="interac">
+        <h1>Interac e-Transfer</h1>
+        <button class="menu-btn" data-go="unavailable">Send money</button>
+        <button class="menu-btn" data-go="unavailable">Request money</button>
+        <button class="menu-btn" data-go="history">Transfer History</button>
+        <button class="menu-btn" data-go="unavailable">Manage recipients</button>
+        <button class="menu-btn" data-go="unavailable">Autodeposit settings</button>
+        <button class="menu-btn back" data-back>Back</button>
+      </section>
+
+      <section class="screen" id="history">
+        <h1>Transfer History</h1>
+        <div id="history-list"></div>
+        <button class="menu-btn back" data-back>Back</button>
+      </section>
+
+      <section class="screen" id="details">
+        <h1>Transfer details</h1>
+        <div id="details-box"></div>
+      </section>
+
+      <section class="screen" id="cancel-confirm">
+        <h1>Cancel this transfer?</h1>
+        <div id="confirm-box"></div>
+      </section>
+
+      <section class="screen" id="money-returned">
+        <div id="returned-box"></div>
+      </section>
+
+      <section class="screen" id="cancel-error">
+        <h1>Couldn't cancel</h1>
+        <div id="error-box"></div>
+      </section>
+
+      <section class="screen" id="next-steps">
+        <h1>Next steps</h1>
+        <div id="next-steps-box"></div>
+      </section>
+
+      <section class="screen" id="support">
+        <h1>Contact support</h1>
+        <div id="support-box"></div>
+      </section>
+
+      <section class="screen" id="unavailable">
+        <h1>Under development</h1>
+        <p class="muted">This feature is not available in this prototype.</p>
+        <button class="menu-btn back" data-back>Go back</button>
+      </section>
+
+    </div>
+
+    <nav id="nav">
+      <button data-nav="home" data-screens="home">Accounts</button>
+      <button data-nav="move-money" data-screens="move-money interac history">Move Money</button>
+      <button data-nav="unavailable" data-screens="">Deposit</button>
+      <button data-nav="unavailable" data-screens="">More</button>
+    </nav>
+
+    <div id="toast" role="status"></div>
+
+  </div>
+
+  <a href="#" id="reset">Reset prototype (for testers)</a>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
